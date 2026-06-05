@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Tokens — derived from the Bitscale Figma reference
+   ============================================================ */
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Neutral / text scale */
+  --color-ink-900: #16161e; /* primary headings + dark button */
+  --color-ink-800: #1d2433;
+  --color-ink-700: #344054; /* strong body text */
+  --color-ink-600: #475467; /* secondary text */
+  --color-ink-500: #667085; /* muted text */
+  --color-ink-400: #98a2b3; /* placeholder / icons */
+  --color-ink-300: #d0d5dd; /* borders strong */
+  --color-ink-200: #eaecf0; /* borders / dividers */
+  --color-ink-100: #f2f4f7; /* subtle backgrounds */
+  --color-ink-50: #f9fafb; /* page / hover backgrounds */
+
+  /* Brand blue (active nav, links, accents) */
+  --color-brand-700: #1849a9;
+  --color-brand-600: #1A56DB; /* primary blue text */
+  --color-brand-500: #2570eb;
+  --color-brand-100: #eff4ff; /* active nav background */
+  --color-brand-50: #f5f8ff;
+
+  /* Success / green (plan badge, progress, credits) */
+  --color-success-700: #438361;
+  --color-success-600: #438361;
+  --color-success-500: #438361;
+  --color-success-400: #438361;
+  --color-success-100: #438361;
+  --color-success-50: #438361;
+
+  /* Accent (rocket / playbooks badge) */
+  --color-accent-amber: #fef0c7;
+  --color-accent-amber-text: #b54708;
+
+  /* Radii */
+  --radius-card: 0.875rem; /* 14px cards */
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px 0 rgba(16, 24, 40, 0.04),
+    0 1px 3px 0 rgba(16, 24, 40, 0.06);
+  --shadow-card-hover: 0 8px 24px -6px rgba(16, 24, 40, 0.12),
+    0 4px 8px -4px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-ink-200;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white text-ink-700 font-sans antialiased;
+  }
+
+  /* Refined, minimal scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-200);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-300);
+    background-clip: content-box;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@layer utilities {
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-white focus-visible:ring-2 focus-visible:ring-brand-500/60;
+  }
+
+  /* Lato — scoped to the "Booster Plan" badge per Figma */
+  .font-lato {
+    font-family: var(--font-lato), ui-sans-serif, sans-serif;
+  }
+
+  /* thin scrollbar for compact areas */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ============================================================
+   Keyframe animations (CSS-driven so they run without JS/rAF
+   and degrade gracefully under reduced-motion).
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes growWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--target-width, 0%);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-grow-width {
+    animation: growWidth 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-grow-width,
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}

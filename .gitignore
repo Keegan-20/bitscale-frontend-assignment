@@ -1,0 +1,11 @@
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.claude
+.env*.local
+npm-debug.log*
+yarn-error.log*
