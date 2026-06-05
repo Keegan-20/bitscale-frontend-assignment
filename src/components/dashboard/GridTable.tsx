@@ -40,17 +40,17 @@ export function GridTable({ grids, query, onEditClick, onDeleteClick, onStarClic
           "border-b border-ink-200 bg-ink-50/60 px-4 py-3",
         )}
       >
-        <div className="flex items-center gap-1.5 pl-[26px] text-xs font-medium uppercase tracking-wide text-[#1F2A37]">
+        <div className="flex items-center gap-1.5 pl-[26px] text-xs font-medium  tracking-wide text-[#1F2A37]">
           Name
           <ArrowUp className="h-3.5 w-3.5 text-ink-400" />
         </div>
-        <div className="hidden text-xs font-medium uppercase tracking-wide text-[#1F2A37] md:block">
+        <div className="hidden text-xs font-medium  tracking-wide text-[#1F2A37] md:block">
           Edited by
         </div>
-        <div className="hidden text-xs font-medium uppercase tracking-wide text-[#1F2A37] md:block">
+        <div className="hidden text-xs font-medium  tracking-wide text-[#1F2A37] md:block">
           Last edited
         </div>
-        <div className="cursor-pointer text-right text-xs font-medium uppercase tracking-wide text-[#1F2A37]">
+        <div className="cursor-pointer text-right text-xs font-medium capitalize tracking-wide text-[#1F2A37]">
           Actions
         </div>
       </div>
