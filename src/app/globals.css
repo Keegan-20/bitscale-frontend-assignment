@@ -9,12 +9,12 @@
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   /* Neutral / text scale */
-  --color-ink-900: #16161e; /* primary headings + dark button */
+  --color-ink-900: #111928; /* primary headings + dark button */
   --color-ink-800: #1d2433;
   --color-ink-700: #344054; /* strong body text */
   --color-ink-600: #475467; /* secondary text */
   --color-ink-500: #667085; /* muted text */
-  --color-ink-400: #98a2b3; /* placeholder / icons */
+  --color-ink-400: #6B7280; /* placeholder / icons */
   --color-ink-300: #d0d5dd; /* borders strong */
   --color-ink-200: #eaecf0; /* borders / dividers */
   --color-ink-100: #f2f4f7; /* subtle backgrounds */
@@ -105,6 +105,14 @@
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
+  }
+
+  /* hide scrollbar entirely */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
   }
 }
 
