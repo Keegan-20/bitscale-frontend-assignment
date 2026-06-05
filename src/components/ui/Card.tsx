@@ -16,7 +16,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-card)] border border-ink-200 bg-white shadow-card transition-all duration-300 ease-out",
+        "rounded-[var(--radius-card)] border border-ink-200 bg-surface shadow-card transition-all duration-300 ease-out",
         interactive && "hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]",
         className,
       )}

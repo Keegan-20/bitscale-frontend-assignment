@@ -35,7 +35,7 @@ export function EditGridModal({ open, gridName, onClose, onSave }: EditGridModal
     <Modal open={open} onClose={onClose} title="Rename grid">
       <div className="space-y-5">
         <div>
-          <label className="mb-1.5 block text-sm font-medium" style={{ color: "#1A202C" }}>
+          <label className="mb-1.5 block text-sm font-medium text-ink-900">
             Grid name
           </label>
           <input
@@ -44,8 +44,7 @@ export function EditGridModal({ open, gridName, onClose, onSave }: EditGridModal
             value={name}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") handleSave(); }}
-            className="w-full rounded-lg border border-ink-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink-400 focus:ring-2 focus:ring-ink-100"
-            style={{ color: "#1A202C" }}
+            className="w-full rounded-lg border border-ink-200 bg-surface px-3.5 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-ink-400 focus:border-ink-400 focus:ring-2 focus:ring-ink-100"
             placeholder="Enter grid name"
           />
         </div>

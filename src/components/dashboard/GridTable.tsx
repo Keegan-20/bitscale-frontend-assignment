@@ -23,7 +23,7 @@ function EmptyState({ query }: { query: string }) {
         <SearchX className="h-6 w-6 text-ink-400" />
       </span>
       <p className="text-[15px] font-medium text-ink-800">No grids found</p>
-      <p className="mt-1 max-w-xs text-sm text-[#1F2A37]">
+      <p className="mt-1 max-w-xs text-sm text-ink-600">
         {query
           ? `We couldn't find anything matching "${query}". Try a different search.`
           : "You don't have any grids here yet. Create one to get started."}
@@ -35,7 +35,7 @@ function EmptyState({ query }: { query: string }) {
 /** The "My Grids" table: a sortable header plus animated, staggered rows. */
 export function GridTable({ grids, query, searchActive, sortDir, onSortToggle, onEditClick, onDeleteClick, onStarClick }: GridTableProps) {
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] bg-white">
+    <div className="overflow-hidden rounded-[var(--radius-card)] bg-surface">
       {/* Header */}
       <div
         className={cn(
@@ -47,7 +47,7 @@ export function GridTable({ grids, query, searchActive, sortDir, onSortToggle, o
           type="button"
           onClick={onSortToggle}
           aria-label={`Sort by name ${sortDir === "asc" ? "descending" : "ascending"}`}
-          className="focus-ring group flex items-center gap-1.5 pl-[26px] text-xs font-medium tracking-wide text-[#1F2A37]"
+          className="focus-ring group flex items-center gap-1.5 pl-[26px] text-xs font-medium tracking-wide text-ink-600"
         >
           Name
           <ArrowUp
@@ -57,13 +57,13 @@ export function GridTable({ grids, query, searchActive, sortDir, onSortToggle, o
             )}
           />
         </button>
-        <div className="hidden text-xs font-medium  tracking-wide text-[#1F2A37] md:block">
+        <div className="hidden text-xs font-medium  tracking-wide text-ink-600 md:block">
           Edited by
         </div>
-        <div className="hidden text-xs font-medium  tracking-wide text-[#1F2A37] md:block">
+        <div className="hidden text-xs font-medium  tracking-wide text-ink-600 md:block">
           Last edited
         </div>
-        <div className="cursor-pointer text-right text-xs font-medium capitalize tracking-wide text-[#1F2A37]">
+        <div className="cursor-pointer text-right text-xs font-medium capitalize tracking-wide text-ink-600">
           Actions
         </div>
       </div>

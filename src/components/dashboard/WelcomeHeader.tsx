@@ -18,7 +18,7 @@ export function WelcomeHeader() {
         <h1 className="text-lg font-bold tracking-tight text-ink-900">
           Welcome back, {firstName}!
         </h1>
-        <p className="mt-1 text-[15px] text-[#6B7280]">
+        <p className="mt-1 text-[15px] text-ink-500">
           Here&apos;s your daily scoop on Bitscale!
         </p>
       </div>

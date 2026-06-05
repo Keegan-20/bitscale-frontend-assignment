@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: toggled by adding `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================
    Design Tokens — derived from the Bitscale Figma reference
+
+   Colours are emitted as CSS custom properties, so the `.dark`
+   block further down only has to re-point the same variables and
+   every utility (bg-ink-900, text-brand-800, …) follows along.
    ============================================================ */
 @theme {
   /* Typography */
@@ -40,6 +47,12 @@
   --color-accent-amber: #fef0c7;
   --color-accent-amber-text: #b54708;
 
+  /* Themed surfaces — light defaults match the original white design 1:1.
+     `bg`      = the app canvas (page behind everything)
+     `surface` = elevated panels: cards, sidebar, topbar, modals, inputs */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+
   /* Radii */
   --radius-card: 0.875rem; /* 14px cards */
   --radius-pill: 999px;
@@ -50,6 +63,57 @@
   --shadow-card-hover: 0 8px 24px -6px rgba(16, 24, 40, 0.12),
     0 4px 8px -4px rgba(16, 24, 40, 0.06);
   --shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18);
+}
+
+/* ============================================================
+   Night theme
+   ------------------------------------------------------------
+   The neutral "ink" ramp is re-pointed so its *meaning* is
+   preserved while inverting: ink-50 stays the most subtle
+   surface, ink-900 stays the highest-contrast tone. That keeps
+   text/borders/hover-fills correct everywhere, and lets the few
+   inverse-surface elements (bg-ink-900 + text-ink-50) flip on
+   their own. Neutrals carry a faint blue cast to sit with the
+   brand, and accent tints drop to low-luminance versions so they
+   glow on dark instead of glaring.
+   ============================================================ */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-bg: #0a0f1a; /* canvas */
+  --color-surface: #141b2b; /* elevated panels */
+
+  --color-ink-900: #f1f4f9; /* headings + inverse-surface fill */
+  --color-ink-800: #dfe5ee;
+  --color-ink-700: #c8d0de; /* body text */
+  --color-ink-600: #aeb8ca; /* secondary text */
+  --color-ink-500: #95a0b5; /* muted text */
+  --color-ink-400: #79859b; /* placeholder / icons */
+  --color-ink-300: #3b4a66; /* strong border */
+  --color-ink-200: #2c3850; /* border / divider */
+  --color-ink-100: #232e42; /* subtle fill / badge */
+  --color-ink-50: #1d2638; /* hover fill just above surface */
+
+  /* Brand: lift the deep blue used for active nav / tabs / links so
+     it keeps AA contrast on dark, and darken the near-white tints. */
+  --color-brand-800: #7aa2ff;
+  --color-brand-100: #1e2c4d;
+  --color-brand-50: #16213a;
+
+  /* Playbooks badge */
+  --color-accent-amber: #3a2d12;
+  --color-accent-amber-text: #f5c97a;
+
+  /* Shadows read as depth on dark only when they go properly black. */
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.4),
+    0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 10px 28px -6px rgba(0, 0, 0, 0.6),
+    0 4px 10px -4px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 14px 36px -8px rgba(0, 0, 0, 0.7);
 }
 
 /* ============================================================
@@ -66,7 +130,21 @@
   }
 
   body {
-    @apply bg-white text-ink-700 font-sans antialiased;
+    @apply bg-bg text-ink-700 font-sans antialiased;
+  }
+
+  /* Day ⇄ night cross-fade. Only enabled once `.theme-transitions` is set
+     (just after first paint) so the initial, pre-painted theme never animates.
+     Elements with their own transition-* utilities keep their faster timing;
+     everything else fades on these colour properties when the theme flips. */
+  html.theme-transitions,
+  html.theme-transitions *,
+  html.theme-transitions *::before,
+  html.theme-transitions *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   /* Refined, minimal scrollbars */
@@ -94,7 +172,7 @@
    ============================================================ */
 @layer utilities {
   .focus-ring {
-    @apply outline-none ring-offset-2 ring-offset-white focus-visible:ring-2 focus-visible:ring-brand-500/60;
+    @apply outline-none ring-offset-2 ring-offset-[var(--color-bg)] focus-visible:ring-2 focus-visible:ring-brand-500/60;
   }
 
   /* Lato — scoped to the "Booster Plan" badge per Figma */
@@ -212,5 +290,13 @@
   .animate-grow-width,
   .skeleton-shimmer::after {
     animation: none;
+  }
+
+  /* Honour the OS setting: swap the theme instantly, no cross-fade. */
+  html.theme-transitions,
+  html.theme-transitions *,
+  html.theme-transitions *::before,
+  html.theme-transitions *::after {
+    transition: none !important;
   }
 }

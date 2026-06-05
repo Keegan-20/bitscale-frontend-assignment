@@ -21,7 +21,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
           placeholder="Search grids and workbooks..."
           aria-label="Search grids and workbooks"
           className={cn(
-            "h-11 w-full rounded-xl border border-ink-200 bg-white pl-11 pr-4 text-sm text-ink-800 shadow-card transition-all duration-200",
+            "h-11 w-full rounded-xl border border-ink-200 bg-surface pl-11 pr-4 text-sm text-ink-800 shadow-card transition-all duration-200",
             "placeholder:text-ink-400",
             "focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10",
           )}
@@ -31,7 +31,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
       <button
         type="button"
         aria-label="Toggle list view"
-        className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink-200 bg-white text-ink-500 shadow-card transition-colors hover:bg-ink-50 hover:text-ink-700"
+        className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink-200 bg-surface text-ink-500 shadow-card transition-colors hover:bg-ink-50 hover:text-ink-700"
       >
         <LayoutList className="h-5 w-5" />
       </button>

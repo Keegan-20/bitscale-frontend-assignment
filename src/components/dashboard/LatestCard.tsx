@@ -105,7 +105,7 @@ export function LatestCard() {
 
   return (
     <>
-      <Card interactive className="bg-[#E7F3F880] p-4 shadow-none">
+      <Card interactive className="bg-[#E7F3F880] p-4 shadow-none dark:bg-[#102230]">
         {/* Header row */}
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-brand-600">
@@ -170,7 +170,7 @@ export function LatestCard() {
           >
             <div className="absolute inset-0 bg-black/25 backdrop-blur-[6px]" />
             <div
-              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+              className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
               onClick={(e) => e.stopPropagation()}
             >
               <button

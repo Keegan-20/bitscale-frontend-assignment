@@ -3,6 +3,7 @@
 import { Menu, Coins } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { currentUser } from "@/data/people";
 import { planUsage } from "@/data/grids";
 
@@ -12,7 +13,7 @@ interface TopbarProps {
 
 export function Topbar({ onOpenSidebar }: TopbarProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-ink-200 bg-white/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-ink-200 bg-surface/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       {/* Mobile: hamburger + compact logo */}
       <button
         type="button"
@@ -27,8 +28,10 @@ export function Topbar({ onOpenSidebar }: TopbarProps) {
       </div>
 
       <div className="ml-auto flex items-center gap-2.5 sm:gap-4">
+        <ThemeToggle />
+
         {/* Credits + plan */}
-        <div className="animate-fade-in-up flex items-center gap-1.5 rounded-xl p-2  bg-[#E8F3EC]">
+        <div className="animate-fade-in-up flex items-center gap-1.5 rounded-xl p-2 bg-[#E8F3EC] dark:bg-[#15271d]">
           <span className="flex items-center gap-1.5 px-1">
             <Coins className="h-4 w-4 text-success-600" />
             <span className="hidden text-sm font-medium  text-success-700 sm:inline">

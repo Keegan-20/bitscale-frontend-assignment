@@ -14,11 +14,11 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-ink-900 text-white shadow-card hover:bg-ink-800 disabled:opacity-50",
+    "bg-ink-900 text-ink-50 shadow-card hover:bg-ink-800 disabled:opacity-50",
   secondary:
-    "bg-white text-ink-700 border border-ink-200 shadow-card hover:bg-ink-50 hover:border-ink-300",
+    "bg-surface text-ink-700 border border-ink-200 shadow-card hover:bg-ink-50 hover:border-ink-300",
   ghost: "bg-transparent text-ink-600 hover:bg-ink-100 hover:text-ink-800",
-  icon: "bg-white text-ink-500 border border-ink-200 hover:bg-ink-50 hover:text-ink-700",
+  icon: "bg-surface text-ink-500 border border-ink-200 hover:bg-ink-50 hover:text-ink-700",
 };
 
 const sizes: Record<Size, string> = {

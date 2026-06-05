@@ -20,13 +20,13 @@ export function DeleteGridModal({ open, gridName, onClose, onConfirm }: DeleteGr
   return (
     <Modal open={open} onClose={onClose} title="Delete grid">
       <div className="space-y-5">
-        <div className="flex items-start gap-3 rounded-xl bg-red-50 p-4">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
+        <div className="flex items-start gap-3 rounded-xl bg-red-50 p-4 dark:bg-red-500/10 dark:ring-1 dark:ring-red-500/20">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
           <div>
-            <p className="text-sm font-semibold text-red-800">
+            <p className="text-sm font-semibold text-red-800 dark:text-red-300">
               This action cannot be undone
             </p>
-            <p className="mt-1 text-sm text-red-600">
+            <p className="mt-1 text-sm text-red-600 dark:text-red-400">
               You are about to permanently delete{" "}
               <span className="font-semibold">&ldquo;{gridName}&rdquo;</span>. All data
               within this grid will be lost.

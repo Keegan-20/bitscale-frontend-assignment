@@ -64,7 +64,7 @@ export function GridsSection() {
   const [tab, setTab] = useState<GridTab>("my-grids");
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [editTarget, setEditTarget] = useState<Grid | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Grid | null>(null);
   const [undo, setUndo] = useState<{ snapshot: Grid[]; name: string } | null>(null);

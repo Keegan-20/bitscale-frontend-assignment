@@ -48,12 +48,12 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             className={cn(
-              "relative z-10 w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl",
+              "relative z-10 w-full max-w-md rounded-2xl bg-surface p-6 shadow-pop",
               className,
             )}
           >
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-[15px] font-semibold" style={{ color: "#1A202C" }}>
+              <h2 className="text-[15px] font-semibold text-ink-900">
                 {title}
               </h2>
               <button

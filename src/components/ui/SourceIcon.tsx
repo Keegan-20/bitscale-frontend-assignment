@@ -64,7 +64,7 @@ function HubSpotGlyph() {
 /** Maps a grid source to a coloured, branded badge for the table. */
 export function SourceIcon({ source, className }: SourceIconProps) {
   const wrap = cn(
-    "flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#F3F4F6] bg-white",
+    "flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-100 bg-surface",
     className,
   );
 

@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import EmptyIllustrationSrc from "../../../public/EmptyIllustration.png";
+import FileSearchSrc from "../../../public/file-search.png";
 import {
   X,
   ChevronDown,
@@ -223,7 +224,7 @@ function renderCell(person: Person, key: ColumnKey, index: number) {
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           title={person.linkedin}
-          className="flex w-full min-w-0 items-center gap-1 text-[#175CD3] hover:underline"
+          className="flex w-full min-w-0 items-center gap-1 text-[#175CD3] hover:underline dark:text-[#6ea8ff]"
         >
           <ExternalLink className="h-3 w-3 shrink-0" />
           <span className="truncate">{person.linkedin}</span>
@@ -243,7 +244,7 @@ function renderCell(person: Person, key: ColumnKey, index: number) {
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           title={person.companyUrl}
-          className="flex w-full min-w-0 items-center gap-1 text-[#175CD3] hover:underline"
+          className="flex w-full min-w-0 items-center gap-1 text-[#175CD3] hover:underline dark:text-[#6ea8ff]"
         >
           <ExternalLink className="h-3 w-3 shrink-0" />
           <span className="truncate">{person.companyUrl}</span>
@@ -450,7 +451,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
       />
 
       {/* Dialog */}
-      <div className="animate-fade-in-up relative z-10 flex h-[82vh] max-h-[720px] w-full max-w-[1200px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_rgba(16,24,40,0.28)] lg:flex-row">
+      <div className="animate-fade-in-up relative z-10 flex h-[82vh] max-h-[720px] w-full max-w-[1200px] flex-col overflow-hidden rounded-2xl bg-surface shadow-pop lg:flex-row">
         {/* Close */}
         <button
           type="button"
@@ -481,14 +482,14 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                 />
                 Saved Search
                 {savedSearches.length > 0 && (
-                  <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink-900 px-1.5 text-[11px] font-semibold text-white">
+                  <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink-900 px-1.5 text-[11px] font-semibold text-ink-50">
                     {savedSearches.length}
                   </span>
                 )}
               </button>
 
               {savedOpen && (
-                <div className="animate-fade-in-up absolute right-0 top-full z-30 mt-2 w-[320px] overflow-hidden rounded-xl border border-ink-200 bg-white shadow-[0_16px_40px_rgba(16,24,40,0.18)]">
+                <div className="animate-fade-in-up absolute right-0 top-full z-30 mt-2 w-[320px] overflow-hidden rounded-xl border border-ink-200 bg-surface shadow-pop">
                   <div className="flex items-center justify-between border-b border-ink-100 px-3.5 py-2.5">
                     <span className="text-xs font-semibold text-ink-700">
                       Saved Searches
@@ -556,7 +557,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                               type="button"
                               onClick={() => deleteSearch(s.id)}
                               aria-label={`Delete ${s.name}`}
-                              className="mt-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-400 opacity-0 transition-all hover:bg-rose-50 hover:text-rose-600 focus-visible:opacity-100 group-hover:opacity-100"
+                              className="mt-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-400 opacity-0 transition-all hover:bg-rose-50 hover:text-rose-600 focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-rose-500/10 dark:hover:text-rose-400"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -637,7 +638,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                           setFilterValues((v) => ({ ...v, [id]: e.target.value }))
                         }
                         placeholder={example}
-                        className="focus-ring w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs text-ink-800 placeholder:text-ink-400 focus:border-ink-300 focus:outline-none"
+                        className="focus-ring w-full rounded-lg border border-ink-200 bg-surface px-3 py-2 text-xs text-ink-800 placeholder:text-ink-400 focus:border-ink-300 focus:outline-none"
                       />
                     </div>
                   )}
@@ -656,14 +657,14 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                 title={hasAnyInput ? undefined : "Enter a keyword or filter to save"}
                 className="focus-ring inline-flex h-11 items-center gap-2 rounded-lg bg-ink-50 px-4 text-sm font-semibold text-ink-700 transition-colors hover:bg-ink-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Bookmark className="h-4 w-4" />
+                <Image src={FileSearchSrc} alt="" className="h-4 w-4" />
                 Save Search
               </button>
 
               {saveOpen && (
                 <form
                   onSubmit={handleSaveSubmit}
-                  className="animate-fade-in-up absolute bottom-full left-0 z-30 mb-2 w-[290px] rounded-xl border border-ink-200 bg-white p-3 shadow-[0_16px_40px_rgba(16,24,40,0.18)]"
+                  className="animate-fade-in-up absolute bottom-full left-0 z-30 mb-2 w-[290px] rounded-xl border border-ink-200 bg-surface p-3 shadow-pop"
                 >
                   <label
                     htmlFor="save-search-name"
@@ -706,7 +707,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                     </button>
                     <button
                       type="submit"
-                      className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-ink-800"
+                      className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-3 py-1.5 text-xs font-semibold text-ink-50 transition-colors hover:bg-ink-800"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Save
@@ -720,7 +721,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
               onClick={handlePreview}
               disabled={loading || !hasAnyInput}
               title={hasAnyInput ? undefined : "Enter a keyword or filter to preview"}
-              className="focus-ring inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ink-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-ink-800 disabled:cursor-not-allowed disabled:opacity-70"
+              className="focus-ring inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ink-900 px-4 text-sm font-semibold text-ink-50 transition-colors hover:bg-ink-800 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -738,7 +739,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
           <div className="flex flex-col gap-1.5">
             {/* Badge row — right-aligned, with gap for close button */}
             <div className="flex justify-end pr-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBECDD] px-2.5 py-1 text-sm font-medium text-[#D9730E]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBECDD] px-2.5 py-1 text-sm font-medium text-[#D9730E] dark:bg-[#3a2913] dark:text-[#f0b878]">
                 <Search className="h-3.5 w-3.5" />
                 8000/50000
               </span>
@@ -753,7 +754,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                 {previewed && results.length === 1 ? "person" : "people"}.{" "}
                 {previewed ? "Showing preview results" : "Click preview to view results"}
               </p>
-              <span className="hidden items-center gap-1.5 text-sm text-[#CB912E] md:inline-flex">
+              <span className="hidden items-center gap-1.5 text-sm text-[#CB912E] md:inline-flex dark:text-[#e0b15f]">
                 <Lock className="h-4 w-4" />
                 <span className="font-semibold">
                   Unlock 100,000 leads with Enterprise Plan*</span>
@@ -860,12 +861,12 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
 
                             {/* Gradient fade + CTA */}
                             <div className={`absolute inset-0 flex flex-col ${upgradeStep === "requested" ? "items-center justify-start pt-4" : "items-center justify-center"}`}>
-                              <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white/0 to-white/60" />
+                              <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-surface/0 to-surface/60" />
 
                               {upgradeStep === "requested" ? (
                                 /* ---- Slim requested banner ---- */
-                                <div className="animate-fade-in-up relative z-10 mx-4 flex w-full max-w-sm items-center gap-3 rounded-xl border border-brand-100 bg-white px-4 py-3 shadow-[0_4px_16px_rgba(37,112,235,0.10)]">
-                                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50">
+                                <div className="animate-fade-in-up relative z-10 mx-4 flex w-full max-w-sm items-center gap-3 rounded-xl border border-brand-100 bg-surface px-4 py-3 shadow-[0_4px_16px_rgba(37,112,235,0.10)]">
+                                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-500/15">
                                     <Check className="h-3.5 w-3.5 text-emerald-500" />
                                   </div>
                                   <div className="min-w-0 flex-1">
@@ -877,14 +878,14 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
                                   </span>
                                 </div>
                               ) : (
-                              <div className="relative z-10 mx-4 flex w-full max-w-sm flex-col items-center rounded-2xl border border-brand-100 bg-white px-6 py-5 shadow-[0_8px_32px_rgba(37,112,235,0.12)]">
+                              <div className="relative z-10 mx-4 flex w-full max-w-sm flex-col items-center rounded-2xl border border-brand-100 bg-surface px-6 py-5 shadow-[0_8px_32px_rgba(37,112,235,0.12)]">
                                 {/* Brand glow blob */}
                                 <div className="pointer-events-none absolute -top-8 left-1/2 h-24 w-48 -translate-x-1/2 rounded-full bg-brand-500/10 blur-2xl" />
 
                                 {upgradeStep === "success" ? (
                                   /* ---- Success state ---- */
                                   <div className="animate-fade-in-up flex flex-col items-center py-1">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-500/15">
                                       <Check className="h-5 w-5 text-emerald-500" />
                                     </div>
                                     <p className="mt-3 text-sm font-bold text-ink-900">Request received!</p>
@@ -1024,7 +1025,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
         {/* Toast */}
         {toast && (
           <div className="animate-fade-in-up pointer-events-none absolute bottom-5 left-1/2 z-40 -translate-x-1/2">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-ink-900 px-3.5 py-2 text-xs font-medium text-white shadow-[0_8px_24px_rgba(16,24,40,0.24)]">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-ink-900 px-3.5 py-2 text-xs font-medium text-ink-50 shadow-[0_8px_24px_rgba(16,24,40,0.24)]">
               <Check className="h-3.5 w-3.5 text-emerald-400" />
               {toast}
             </div>

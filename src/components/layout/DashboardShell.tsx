@@ -34,7 +34,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bg">
       {/* Persistent desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] border-r border-ink-200 lg:block">
         <Sidebar />
@@ -54,7 +54,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
       />
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-[280px] max-w-[85vw] border-r border-ink-200 bg-white shadow-pop transition-transform duration-300 ease-out lg:hidden",
+          "fixed inset-y-0 left-0 z-50 w-[280px] max-w-[85vw] border-r border-ink-200 bg-surface shadow-pop transition-transform duration-300 ease-out lg:hidden",
           drawerOpen ? "translate-x-0" : "-translate-x-full",
         )}
         role="dialog"

@@ -38,7 +38,7 @@ function NavRow({
         className={cn(
           "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition-all duration-200",
           active
-            ? "bg-[#F3F4F6] text-brand-800"
+            ? "bg-ink-100 text-brand-800"
             : "text-ink-600 hover:bg-ink-50 hover:text-ink-900",
         )}
       >
@@ -69,7 +69,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   let rowIndex = 0;
 
   return (
-    <div className="flex h-full flex-col bg-white">
+    <div className="flex h-full flex-col bg-surface">
       {/* Brand */}
       <div className="flex h-[68px] shrink-0 items-center border-b border-ink-200 px-5">
         <Logo />
@@ -83,10 +83,10 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         >
           {/* Two overlapping avatars — second offset by half its width for 50% overlap */}
           <div className="relative shrink-0" style={{ width: 46, height: 30 }}>
-            <span className="absolute left-0 top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-white z-10">
+            <span className="absolute left-0 top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-surface z-10">
               <Image src="/SidebarImage1.png" alt="Member 1" fill sizes="30px" className="object-cover object-top" />
             </span>
-            <span className="absolute left-[15px] top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-white z-0">
+            <span className="absolute left-[15px] top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-surface z-0">
               <Image src="/SidebarImg2.png" alt="Member 2" fill sizes="30px" className="object-cover object-top" />
             </span>
           </div>
@@ -131,7 +131,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         >
           <span className="flex-1">
             <Logo />
-            <span className="mt-0.5 block text-xs text-ink-500">
+            <span className="mt-0.5 block text-xs font-medium text-ink-500">
               Get Support at Bitscale
             </span>
           </span>

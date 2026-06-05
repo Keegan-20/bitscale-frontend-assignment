@@ -31,7 +31,7 @@ export function ProductDemoCard() {
         >
           {isComplete
             ? <PartyPopper className="h-5 w-5 text-white" />
-            : <ClipboardCheck className="h-5 w-5 text-white" />}
+            : <ClipboardCheck className="h-5 w-5 text-ink-50" />}
         </span>
         <div>
           <h2 className="text-base font-semibold text-ink-900">
@@ -75,7 +75,7 @@ export function ProductDemoCard() {
                 "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors",
                 item.done
                   ? "border-brand-600 bg-brand-600 text-white"
-                  : "border-ink-300 bg-white hover:border-brand-400",
+                  : "border-ink-300 bg-surface hover:border-brand-400",
               )}
             >
               {item.done && <Check className="h-3 w-3" strokeWidth={3} />}

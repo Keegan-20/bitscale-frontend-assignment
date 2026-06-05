@@ -27,9 +27,9 @@ export function Avatar({ person, size = "md", className, ring }: AvatarProps) {
       title={person.name}
       style={person.avatar ? undefined : { backgroundColor: person.avatarColor }}
       className={cn(
-        "relative inline-flex shrink-0 select-none items-center justify-center rounded-full border border-[#F3F4F6] font-semibold text-white overflow-hidden",
+        "relative inline-flex shrink-0 select-none items-center justify-center rounded-full border border-ink-100 font-semibold text-white overflow-hidden",
         sizeMap[size],
-        ring && "ring-2 ring-white",
+        ring && "ring-2 ring-surface",
         className,
       )}
     >

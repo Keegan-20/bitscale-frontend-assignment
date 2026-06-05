@@ -80,13 +80,12 @@ export function RowActionsMenu({ gridName, onEdit, onDelete }: RowActionsMenuPro
                 exit={{ opacity: 0, scale: 0.95, y: -4 }}
                 transition={{ type: "spring", stiffness: 420, damping: 30 }}
                 style={{ top: pos.top, right: pos.right }}
-                className="fixed z-[9999] min-w-[152px] overflow-hidden rounded-xl border border-ink-200 bg-white py-1 shadow-lg"
+                className="fixed z-[9999] min-w-[152px] overflow-hidden rounded-xl border border-ink-200 bg-surface py-1 shadow-pop"
               >
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); setOpen(false); onEdit(); }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-sm transition-colors hover:bg-ink-50"
-                  style={{ color: "#1A202C" }}
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-sm text-ink-900 transition-colors hover:bg-ink-50"
                 >
                   <Pencil className="h-3.5 w-3.5 text-ink-400" />
                   Edit
@@ -95,7 +94,7 @@ export function RowActionsMenu({ gridName, onEdit, onDelete }: RowActionsMenuPro
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); setOpen(false); onDelete(); }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-sm text-red-600 transition-colors hover:bg-red-50"
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-sm text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete

@@ -48,7 +48,7 @@ function SourceCluster({ grid }: { grid: Grid }) {
         {grid.sources.map((s, i) => (
           <span
             key={s + i}
-            className="rounded-md ring-2 ring-white"
+            className="rounded-md ring-2 ring-surface"
             style={{ marginLeft: i === 0 ? 0 : -8, zIndex: grid.sources!.length - i }}
           >
             <SourceIcon source={s} />
@@ -93,7 +93,7 @@ export function GridRow({ grid, nested = false, forceExpanded = false, onEditCli
 
           <SourceCluster grid={grid} />
 
-          <span className="truncate text-xs font-normal capitalize leading-[17.14px] tracking-[0px]" style={{ color: "#1A202C" }}>
+          <span className="truncate text-xs font-normal capitalize leading-[17.14px] tracking-[0px] text-ink-900">
             {grid.name}
           </span>
         </div>
@@ -101,13 +101,13 @@ export function GridRow({ grid, nested = false, forceExpanded = false, onEditCli
         {/* Edited by */}
         <div className="hidden items-center gap-2 md:flex">
           <Avatar person={grid.editedBy} size="sm" />
-          <span className="truncate text-xs font-normal leading-[17.14px] tracking-[0px]" style={{ color: "#1A202C" }}>
+          <span className="truncate text-xs font-normal leading-[17.14px] tracking-[0px] text-ink-900">
             {grid.editedBy.name}
           </span>
         </div>
 
         {/* Last edited */}
-        <div className="hidden text-xs font-normal leading-[17.14px] tracking-[0px] md:block" style={{ color: "#1A202C" }}>
+        <div className="hidden text-xs font-normal leading-[17.14px] tracking-[0px] text-ink-900 md:block">
           {grid.lastEdited}
         </div>
 
