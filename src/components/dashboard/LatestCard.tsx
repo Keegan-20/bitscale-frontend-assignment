@@ -105,7 +105,7 @@ export function LatestCard() {
 
   return (
     <>
-      <Card interactive className="bg-brand-50/60 p-5">
+      <Card interactive className="bg-[#E7F3F880] p-4 shadow-none">
         {/* Header row */}
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-brand-600">
@@ -229,10 +229,10 @@ function SlideContent({
       </button>
 
       <div className="min-w-0 flex-1">
-        <h3 className="line-clamp-2 text-[15px] font-semibold text-ink-900">
+        <h3 className="line-clamp-2 text-[13px] font-medium text-ink-900">
           {slide.title}
         </h3>
-        <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-ink-500">
+        <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-ink-500">
           {slide.description}
         </p>
         <p className="mt-3 text-xs font-medium text-ink-400">{slide.posted}</p>
