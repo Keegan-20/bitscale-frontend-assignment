@@ -138,9 +138,34 @@
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(110%); }
+  to   { transform: translateX(0); }
+}
+@keyframes slideOutLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-110%); }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-110%); }
+  to   { transform: translateX(0); }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(110%); }
+}
+
 @layer utilities {
   .animate-fade-in-up {
     animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
   }
   .animate-grow-width {
     animation: growWidth 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
@@ -163,6 +188,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up,
+  .animate-fade-in,
   .animate-grow-width,
   .skeleton-shimmer::after {
     animation: none;

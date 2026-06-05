@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trash2, Undo2, X } from "lucide-react";
@@ -14,13 +14,19 @@ interface ToastProps {
 }
 
 export function Toast({ open, message, duration = 5000, onUndo, onDismiss }: ToastProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const t = setTimeout(onDismiss, duration);
     return () => clearTimeout(t);
   }, [open, duration, onDismiss]);
 
-  if (typeof document === "undefined") return null;
+  if (!mounted) return null;
 
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[9999] flex justify-center px-4">

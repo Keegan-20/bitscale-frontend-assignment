@@ -11,10 +11,10 @@ export function WelcomeHeader() {
   return (
     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-[28px]">
+        <h1 className="text-lg font-bold tracking-tight text-ink-900">
           Welcome back, {firstName}!
         </h1>
-        <p className="mt-1 text-[15px] text-ink-500">
+        <p className="mt-1 text-[15px] text-[#6B7280]">
           Here&apos;s your daily scoop on Bitscale!
         </p>
       </div>

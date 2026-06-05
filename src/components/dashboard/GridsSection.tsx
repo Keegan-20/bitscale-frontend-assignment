@@ -40,9 +40,11 @@ function loadGrids(): Grid[] {
 }
 
 export function GridsSection() {
-  const [grids, setGrids] = useState<Grid[]>(() =>
-    typeof window !== "undefined" ? loadGrids() : initialGrids,
-  );
+  const [grids, setGrids] = useState<Grid[]>(initialGrids);
+
+  useEffect(() => {
+    setGrids(loadGrids());
+  }, []);
   const [tab, setTab] = useState<GridTab>("my-grids");
   const [query, setQuery] = useState("");
   const [editTarget, setEditTarget] = useState<Grid | null>(null);
