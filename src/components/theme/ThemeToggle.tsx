@@ -62,17 +62,17 @@ export function ThemeToggle() {
       aria-checked={dark}
       aria-label={dark ? "Switch to day theme" : "Switch to night theme"}
       title={dark ? "Switch to day theme" : "Switch to night theme"}
-      className="focus-ring relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-ink-200 bg-surface text-ink-600 transition-colors hover:bg-ink-50 hover:text-ink-900"
+      className="focus-ring relative flex h-10 w-10 items-center justify-center rounded-xl border border-ink-200 bg-surface text-ink-600 transition-colors hover:bg-ink-50 hover:text-ink-900"
     >
       {/* Render the icon only after mount to avoid an SSR/client mismatch. */}
       {mounted && (
         <AnimatePresence initial={false} mode="wait">
           <motion.span
             key={dark ? "moon" : "sun"}
-            initial={{ y: 14, opacity: 0, rotate: -90 }}
-            animate={{ y: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: -14, opacity: 0, rotate: 90 }}
-            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             className="absolute inset-0 flex items-center justify-center"
           >
             {dark ? (

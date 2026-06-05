@@ -156,14 +156,19 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-ink-200);
+    background-color: var(--color-ink-200);
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: content-box;
+    /* The universal `*` cross-fade rule above can't reach scrollbar
+       pseudo-elements, so without this the thumb would *snap* to the new
+       theme colour while the page is still mid cross-fade — that mismatch is
+       what reads as a flicker. Fade the thumb on the same curve/duration so it
+       moves in lockstep with everything else. */
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-300);
-    background-clip: content-box;
+    background-color: var(--color-ink-300);
   }
 }
 
