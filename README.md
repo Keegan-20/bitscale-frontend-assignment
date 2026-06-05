@@ -1,78 +1,88 @@
-# Bitscale Dashboard
+# Bitscale Dashboard — Frontend Assignment
 
-A pixel-faithful, fully responsive recreation of the Bitscale GTM workspace
-dashboard, built as a production-grade Next.js application.
-
-## Tech Stack
-
-- **Next.js 15** (App Router) + **React 19**
-- **TypeScript** (strict mode)
-- **Tailwind CSS v4** (CSS-first design tokens via `@theme`)
-- **Framer Motion** — button interaction feedback
-- **Lucide React** — icon set
-- `clsx` + `tailwind-merge` — conflict-safe class composition
-
-## Getting Started
+A **pixel-perfect, fully responsive** recreation of the Bitscale GTM workspace
+dashboard, built with Next.js 15 + React 19. Beyond a faithful UI clone, every
+surface is wired with real, stateful interactions persistence, undo, search,
+filtering, and a premium upsell flow.
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 ```
 
-Other scripts:
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start dev server |
+| `npm run build` / `npm start` | Production build & serve |
+| `npm run type-check` | `tsc --noEmit` (strict mode) |
 
-```bash
-npm run build        # production build
-npm run start        # serve the production build
-npm run type-check   # tsc --noEmit
-npm run lint         # next lint
-```
+
+## Tech Stack
+
+- **Next.js 15** (App Router) + **TypeScript** (strict)
+- **Tailwind CSS v4** — CSS-first design tokens via `@theme`
+- **Framer Motion** — interaction feedback (menus, theme toggle)
+- **Lucide React** — icons · 
+## Highlights
+
+### 🎯 Pixel-perfect & responsive
+- Faithful to the original layout, spacing, type scale, and colour system.
+- Persistent 280px sidebar on desktop → slide-in drawer with backdrop,
+  scroll-lock and focus management on tablet/mobile.
+- The grids table progressively reveals meta columns at `md` and condenses to name + actions on phones.
+
+### 🌗 Light / Dark mode
+- One-tap day/night toggle, **persisted** to `localStorage`.
+- Applied **before first paint** (no FOUC) via an inline bootstrap script.
+- Syncs with the OS `prefers-color-scheme` until the user picks explicitly.
+
+### 🗂️ Grids — full CRUD with safety nets
+- **Create** new grids from the header → instantly editable, **saved to
+  `localStorage`** (survives reload).
+- **Row actions menu** (⋯) → **Edit** and **Delete**, rendered in a portal so it
+  escapes overflow clipping.
+- **Delete confirmation modal** before anything is removed.
+- **Undo toast** — restore a deleted grid even after it's gone (full snapshot restore).
+- **Debounced search** (300ms) that matches grid name *and* editor — and recurses into **nested workbook grids**, keeping a parent when its child
+  matches.
+- **Sorting** A→Z / Z→A, **star/unstar** with **live, dynamically updating tab counts** (My Grids / Starred).
+
+### 📺 Latest from Bitscale — video preview
+- Auto-scroll carousel with directional slide animations and dot indicators.
+- Click any thumbnail → **portalled video modal** that **autoplays** the YouTube embed, with backdrop blur, scroll-lock, click-outside / Esc to close.
+
+### 🔍 Find People — search, save & upsell
+- **Filter logic** across multiple fields (name, title, company, location, etc) combined with keyword search.
+- **Save Search** functionality — named searches persisted to `localStorage`, with apply / delete, relative timestamps, and filter chips.
+- **Conversion-focused premium CTA** — free rows shown in full, remaining results **blurred behind an "Unlock with Enterprise Plan" upgrade card** to drive subscriptions, with a multi-step request flow (preview → request →  confirmation).
+
+### ✅ Onboarding progress
+- Animated progress bar + interactive checklist; hits a 100% celebration state when complete.
 
 ## Architecture
 
 ```
 src/
-├── app/
-│   ├── layout.tsx          # root layout, fonts, metadata
-│   ├── page.tsx            # dashboard composition
-│   ├── loading.tsx         # route-level skeleton
-│   └── globals.css         # design tokens + keyframes
+├── app/            # layout (no-FOUC theme script), page composition, globals
 ├── components/
-│   ├── layout/             # DashboardShell, Sidebar, Topbar
-│   ├── dashboard/          # WelcomeHeader, cards, grids table
-│   └── ui/                 # Button, Card, Avatar, ProgressBar, …
-├── data/                   # navigation, people, grids (mock data)
-├── lib/utils.ts            # cn(), formatters
-└── types/                  # shared TypeScript types
+│   ├── layout/     # DashboardShell, Sidebar (drawer), Topbar
+│   ├── dashboard/  # GridsSection, FindPeopleModal, LatestCard, cards, modals
+│   ├── theme/      # ThemeToggle
+│   └── ui/         # Button, Card, Modal, Toast, ProgressBar, Avatar, …
+├── data/           # navigation, people, grids (mock data)
+├── lib/utils.ts    # cn(), formatters
+└── types/          # shared TypeScript types
 ```
 
-### Design system
+**Design system** — colours, radii and shadows live as tokens in `globals.css`
+under `@theme`; components reference generated utilities so nothing is
+hard-coded twice.
 
-All colours, radii and shadows live as tokens in `globals.css` under `@theme`
-(e.g. `--color-ink-500`, `--color-brand-600`, `--radius-card`). Components
-reference the generated Tailwind utilities (`text-ink-500`, `bg-brand-100`,
-`rounded-[var(--radius-card)]`) so there are no duplicated hard-coded styles.
+**Animation strategy** — content-revealing and structural motion (page
+fade/stagger, drawer, progress bar, row expand) is **CSS-driven** for reliable
+first paint and `prefers-reduced-motion` support; **Framer Motion** handles
+interactive feedback.
 
-### Responsiveness
-
-- **Desktop (≥1024px):** persistent 280px sidebar.
-- **Tablet / mobile (<1024px):** sidebar collapses into a slide-in drawer with
-  a backdrop, scroll-lock and focus management.
-- The grids table reveals its meta columns at `md` and condenses to
-  name + actions on phones.
-
-### Animation strategy
-
-Content-revealing and structural animations (page fade/stagger, the mobile
-drawer, the progress bar, and row expand/collapse) are **CSS-driven**. This
-keeps them reliable on first paint (no dependency on JS animation frames),
-verifiable, and they degrade automatically under `prefers-reduced-motion`.
-**Framer Motion** powers the interactive button hover/press feedback, which
-degrades gracefully.
-
-### Accessibility
-
-Semantic landmarks (`header`, `nav`, `main`, `aside`), `role="dialog"` +
-`aria-modal` on the drawer, `role="progressbar"` with value attributes,
-`aria-current` on the active nav item, visible focus rings, and keyboard-
-reachable controls throughout.
+**Accessibility** — semantic landmarks, `role="dialog"` + `aria-modal`,
+`role="progressbar"`, `aria-current`, visible focus rings, and keyboard-reachable
+controls throughout.
