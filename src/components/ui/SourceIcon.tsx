@@ -64,14 +64,14 @@ function HubSpotGlyph() {
 /** Maps a grid source to a coloured, branded badge for the table. */
 export function SourceIcon({ source, className }: SourceIconProps) {
   const wrap = cn(
-    "flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md",
+    "flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#F3F4F6] bg-white",
     className,
   );
 
   switch (source) {
     case "linkedin":
       return (
-        <span className={wrap}>
+        <span className={cn(wrap, "p-1")}>
           <LinkedInGlyph />
         </span>
       );
@@ -95,43 +95,44 @@ export function SourceIcon({ source, className }: SourceIconProps) {
       );
     case "salesnav":
       return (
-        <span className={cn(wrap, "bg-[#e6f0fb]")}>
+        <span className={wrap}>
           <Compass className="h-4 w-4 text-[#0a66c2]" />
+        </span>
+      );
+    case "new":
+      return (
+        <span className={wrap}>
+          <Compass className="h-4 w-4 text-brand-600" />
         </span>
       );
     case "company":
       return (
-        <span className={cn(wrap, "bg-success-50")}>
+        <span className={wrap}>
           <Building2 className="h-3.5 w-3.5 text-success-600" />
         </span>
       );
     case "people":
       return (
-        <span className={cn(wrap, "bg-[#f1edff]")}>
+        <span className={wrap}>
           <Users className="h-3.5 w-3.5 text-[#7c3aed]" />
         </span>
       );
     case "csv":
       return (
-        <span className={cn(wrap, "bg-[#fff3eb]")}>
+        <span className={wrap}>
           <FileSpreadsheet className="h-3.5 w-3.5 text-[#f97316]" />
         </span>
       );
     case "factors":
       return (
-        <span
-          className={cn(
-            wrap,
-            "bg-[#ffeceb] text-[11px] font-bold text-[#e5484d]",
-          )}
-        >
+        <span className={cn(wrap, "text-[11px] font-bold text-[#e5484d]")}>
           F
         </span>
       );
     case "workbook":
     default:
       return (
-        <span className={cn(wrap, "bg-ink-100 text-[11px] font-bold text-ink-500")}>
+        <span className={cn(wrap, "text-[11px] font-bold text-ink-500")}>
           W
         </span>
       );

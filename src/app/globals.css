@@ -21,6 +21,7 @@
   --color-ink-50: #f9fafb; /* page / hover backgrounds */
 
   /* Brand blue (active nav, links, accents) */
+  --color-brand-800: #1A56DB; /* primary dashboard / grids accent */
   --color-brand-700: #1849a9;
   --color-brand-600: #347FA9; /* primary blue text */
   --color-brand-500: #2570eb;

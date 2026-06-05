@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   title: "Bitscale — Dashboard",
   description:
     "Bitscale GTM workspace dashboard. Manage your grids, workbooks and integrations.",
+  icons: {
+    icon: "/bitscale-favicon.png",
+  },
 };
 
 export const viewport: Viewport = {

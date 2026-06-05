@@ -15,6 +15,7 @@ export const ROW_GRID =
 interface GridRowProps {
   grid: Grid;
   nested?: boolean;
+  forceExpanded?: boolean;
   onEditClick: (grid: Grid) => void;
   onDeleteClick: (grid: Grid) => void;
   onStarClick: (id: string) => void;
@@ -59,9 +60,10 @@ function SourceCluster({ grid }: { grid: Grid }) {
   return <SourceIcon source={grid.source} />;
 }
 
-export function GridRow({ grid, nested = false, onEditClick, onDeleteClick, onStarClick }: GridRowProps) {
+export function GridRow({ grid, nested = false, forceExpanded = false, onEditClick, onDeleteClick, onStarClick }: GridRowProps) {
   const [expanded, setExpanded] = useState(false);
   const canExpand = Boolean(grid.expandable && grid.children?.length);
+  const isExpanded = forceExpanded || expanded;
 
   return (
     <div className={cn(!nested && "border-b border-ink-200")}>
@@ -81,7 +83,7 @@ export function GridRow({ grid, nested = false, onEditClick, onDeleteClick, onSt
               <ChevronDown
                 className={cn(
                   "h-4 w-4 text-ink-400 transition-transform duration-200",
-                  !expanded && "-rotate-90",
+                  !isExpanded && "-rotate-90",
                 )}
               />
             ) : null}
@@ -123,7 +125,7 @@ export function GridRow({ grid, nested = false, onEditClick, onDeleteClick, onSt
         <div
           className={cn(
             "grid transition-[grid-template-rows] duration-300 ease-out",
-            expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+            isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
           )}
         >
           <div className="overflow-hidden">

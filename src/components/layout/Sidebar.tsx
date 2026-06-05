@@ -1,11 +1,10 @@
 "use client";
 
 import { ChevronsUpDown, ChevronRight, ChevronUp } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { navGroups, ACTIVE_NAV_ID } from "@/data/navigation";
-import { Avatar } from "@/components/ui/Avatar";
 import { Logo } from "@/components/ui/Logo";
-import { currentUser } from "@/data/people";
 import type { NavItem } from "@/types";
 
 interface SidebarProps {
@@ -39,14 +38,14 @@ function NavRow({
         className={cn(
           "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition-all duration-200",
           active
-            ? "bg-brand-100 text-brand-600"
+            ? "bg-[#F3F4F6] text-brand-800"
             : "text-ink-600 hover:bg-ink-50 hover:text-ink-900",
         )}
       >
         <Icon
           className={cn(
             "h-5 w-5 shrink-0 transition-colors",
-            active ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600",
+            active ? "text-brand-800" : "text-ink-400 group-hover:text-ink-600",
           )}
           strokeWidth={2}
         />
@@ -59,7 +58,7 @@ function NavRow({
         )}
 
         {item.hasChevron && active && (
-          <ChevronRight className="h-4 w-4 shrink-0 text-brand-600" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-brand-800" />
         )}
       </a>
     </li>
@@ -82,7 +81,15 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           type="button"
           className="focus-ring flex w-full items-center gap-3 rounded-xl border border-ink-200 px-2.5 py-2 text-left transition-colors hover:bg-ink-50"
         >
-          <Avatar person={currentUser} size="md" />
+          {/* Two overlapping avatars — second offset by half its width for 50% overlap */}
+          <div className="relative shrink-0" style={{ width: 46, height: 30 }}>
+            <span className="absolute left-0 top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-white z-10">
+              <Image src="/SidebarImage1.png" alt="Member 1" fill sizes="30px" className="object-cover object-top" />
+            </span>
+            <span className="absolute left-[15px] top-0 h-[30px] w-[30px] overflow-hidden rounded-full border-2 border-white z-0">
+              <Image src="/SidebarImg2.png" alt="Member 2" fill sizes="30px" className="object-cover object-top" />
+            </span>
+          </div>
           <span className="flex-1 truncate text-[15px] font-semibold text-ink-900">
             GTM Spaces
           </span>

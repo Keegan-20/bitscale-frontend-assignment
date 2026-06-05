@@ -44,7 +44,8 @@ export type GridSource =
   | "maps"
   | "google"
   | "factors"
-  | "hubspot";
+  | "hubspot"
+  | "new";
 
 /** A row in the "My Grids" table. */
 export interface Grid {

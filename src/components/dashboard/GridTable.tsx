@@ -8,6 +8,9 @@ import type { Grid } from "@/types";
 interface GridTableProps {
   grids: Grid[];
   query: string;
+  searchActive: boolean;
+  sortDir: "asc" | "desc";
+  onSortToggle: () => void;
   onEditClick: (grid: Grid) => void;
   onDeleteClick: (grid: Grid) => void;
   onStarClick: (id: string) => void;
@@ -30,7 +33,7 @@ function EmptyState({ query }: { query: string }) {
 }
 
 /** The "My Grids" table: a sortable header plus animated, staggered rows. */
-export function GridTable({ grids, query, onEditClick, onDeleteClick, onStarClick }: GridTableProps) {
+export function GridTable({ grids, query, searchActive, sortDir, onSortToggle, onEditClick, onDeleteClick, onStarClick }: GridTableProps) {
   return (
     <div className="overflow-hidden rounded-[var(--radius-card)] bg-white">
       {/* Header */}
@@ -40,10 +43,20 @@ export function GridTable({ grids, query, onEditClick, onDeleteClick, onStarClic
           "border-b border-ink-200 bg-ink-50/60 px-4 py-3",
         )}
       >
-        <div className="flex items-center gap-1.5 pl-[26px] text-xs font-medium  tracking-wide text-[#1F2A37]">
+        <button
+          type="button"
+          onClick={onSortToggle}
+          aria-label={`Sort by name ${sortDir === "asc" ? "descending" : "ascending"}`}
+          className="focus-ring group flex items-center gap-1.5 pl-[26px] text-xs font-medium tracking-wide text-[#1F2A37]"
+        >
           Name
-          <ArrowUp className="h-3.5 w-3.5 text-ink-400" />
-        </div>
+          <ArrowUp
+            className={cn(
+              "h-3.5 w-3.5 text-ink-400 transition-transform duration-200 group-hover:text-ink-600",
+              sortDir === "desc" && "rotate-180",
+            )}
+          />
+        </button>
         <div className="hidden text-xs font-medium  tracking-wide text-[#1F2A37] md:block">
           Edited by
         </div>
@@ -66,7 +79,7 @@ export function GridTable({ grids, query, onEditClick, onDeleteClick, onStarClic
               className="animate-fade-in-up"
               style={{ animationDelay: `${i * 0.035}s` }}
             >
-              <GridRow grid={grid} onEditClick={onEditClick} onDeleteClick={onDeleteClick} onStarClick={onStarClick} />
+              <GridRow grid={grid} forceExpanded={searchActive} onEditClick={onEditClick} onDeleteClick={onDeleteClick} onStarClick={onStarClick} />
             </div>
           ))}
         </div>

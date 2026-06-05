@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Building2, UserSearch, Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FindPeopleModal } from "@/components/dashboard/FindPeopleModal";
+import { NEW_GRID_EVENT } from "@/components/dashboard/GridsSection";
 import { currentUser } from "@/data/people";
 
 /** Greeting row with the three primary dashboard actions. */
@@ -28,10 +29,13 @@ export function WelcomeHeader() {
           Find Companies
         </Button>
         <Button variant="secondary" onClick={() => setFindPeopleOpen(true)}>
-          <UserSearch className="h-[18px] w-[18px] text-brand-600" />
+          <UserSearch className="h-[18px] w-[18px] text-brand-800" />
           Find People
         </Button>
-        <Button variant="primary">
+        <Button
+          variant="primary"
+          onClick={() => window.dispatchEvent(new Event(NEW_GRID_EVENT))}
+        >
           <Plus className="h-[18px] w-[18px]" />
           New Grid
         </Button>

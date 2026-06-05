@@ -32,7 +32,7 @@ export function GridTabs({ active, onChange, counts }: GridTabsProps) {
             onClick={() => onChange(tab.id)}
             className={cn(
               "focus-ring relative -mb-px flex items-center gap-2 pb-3 pt-1 text-[15px] font-medium transition-colors",
-              isActive ? "text-brand-600" : "text-ink-500 hover:text-ink-700",
+              isActive ? "text-brand-800" : "text-ink-500 hover:text-ink-700",
             )}
           >
             {tab.label}
@@ -40,7 +40,7 @@ export function GridTabs({ active, onChange, counts }: GridTabsProps) {
               className={cn(
                 "rounded-full px-1.5 py-0.5 text-xs font-semibold transition-colors",
                 isActive
-                  ? "bg-brand-100 text-brand-600"
+                  ? "bg-brand-100 text-brand-800"
                   : "bg-ink-100 text-ink-500",
               )}
             >
@@ -49,7 +49,7 @@ export function GridTabs({ active, onChange, counts }: GridTabsProps) {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute inset-x-0 -bottom-px h-0.5 origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out",
+                "absolute inset-x-0 -bottom-px h-0.5 origin-left rounded-full bg-brand-800 transition-transform duration-300 ease-out",
                 isActive ? "scale-x-100" : "scale-x-0",
               )}
             />

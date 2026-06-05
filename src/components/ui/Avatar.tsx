@@ -34,7 +34,7 @@ export function Avatar({ person, size = "md", className, ring }: AvatarProps) {
       )}
     >
       {person.avatar ? (
-        <Image src={person.avatar} alt={person.name} fill className="object-cover scale-110" />
+        <Image src={person.avatar} alt={person.name} fill className="object-cover object-top scale-[1.7]" />
       ) : (
         person.initials
       )}

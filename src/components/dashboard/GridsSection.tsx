@@ -8,16 +8,32 @@ import { EditGridModal } from "./EditGridModal";
 import { DeleteGridModal } from "./DeleteGridModal";
 import { Toast } from "@/components/ui/Toast";
 import { grids as initialGrids } from "@/data/grids";
+import { people } from "@/data/people";
 import type { Grid, GridTab } from "@/types";
+
+/** Fired by the "New Grid" button in the welcome header. */
+export const NEW_GRID_EVENT = "bitscale:new-grid";
 
 function formatDate(date: Date): string {
   return date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).replace(/ /g, " ");
 }
 
+/** A freshly created grid: compass (Sales Nav) icon, edited by Chris Parker. */
+function createGrid(): Grid {
+  return {
+    id: `grid-${Date.now()}`,
+    name: "Untitled grid",
+    source: "new",
+    editedBy: people.chris,
+    lastEdited: formatDate(new Date()),
+    starred: false,
+  };
+}
+
 function updateName(grids: Grid[], id: string, name: string): Grid[] {
   const lastEdited = formatDate(new Date());
   return grids.map((g) => {
-    if (g.id === id) return { ...g, name, lastEdited };
+    if (g.id === id) return { ...g, name, lastEdited, editedBy: people.chris };
     if (g.children) return { ...g, children: updateName(g.children, id, name) };
     return g;
   });
@@ -47,6 +63,8 @@ export function GridsSection() {
   }, []);
   const [tab, setTab] = useState<GridTab>("my-grids");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [editTarget, setEditTarget] = useState<Grid | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Grid | null>(null);
   const [undo, setUndo] = useState<{ snapshot: Grid[]; name: string } | null>(null);
@@ -54,6 +72,24 @@ export function GridsSection() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(grids));
   }, [grids]);
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query.trim().toLowerCase()), 300);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  // Listen for the "New Grid" button in the welcome header (decoupled sibling).
+  useEffect(() => {
+    const handleCreate = () => {
+      const grid = createGrid();
+      setGrids((prev) => [grid, ...prev]);
+      setTab("my-grids");
+      setQuery("");
+      setEditTarget(grid);
+    };
+    window.addEventListener(NEW_GRID_EVENT, handleCreate);
+    return () => window.removeEventListener(NEW_GRID_EVENT, handleCreate);
+  }, []);
 
   const counts = useMemo<Record<GridTab, number>>(
     () => ({
@@ -65,14 +101,32 @@ export function GridsSection() {
 
   const visibleGrids = useMemo(() => {
     const byTab = tab === "starred" ? grids.filter((g) => g.starred) : grids;
-    const q = query.trim().toLowerCase();
-    if (!q) return byTab;
-    return byTab.filter(
-      (g) =>
-        g.name.toLowerCase().includes(q) ||
-        g.editedBy.name.toLowerCase().includes(q),
+    const q = debouncedQuery;
+
+    const matchesQuery = (g: Grid) =>
+      g.name.toLowerCase().includes(q) || g.editedBy.name.toLowerCase().includes(q);
+
+    const filtered = !q
+      ? byTab
+      : byTab.reduce<Grid[]>((acc, g) => {
+          const selfMatch = matchesQuery(g);
+          if (g.children?.length) {
+            const matchedChildren = g.children.filter(matchesQuery);
+            if (selfMatch || matchedChildren.length > 0) {
+              // If parent itself matches, keep all children; otherwise only matched children
+              acc.push({ ...g, children: selfMatch ? g.children : matchedChildren });
+            }
+          } else if (selfMatch) {
+            acc.push(g);
+          }
+          return acc;
+        }, []);
+
+    const dir = sortDir === "asc" ? 1 : -1;
+    return [...filtered].sort(
+      (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) * dir,
     );
-  }, [tab, query, grids]);
+  }, [tab, debouncedQuery, grids, sortDir]);
 
   const handleToggleStar = (id: string) => {
     setGrids((prev) =>
@@ -110,6 +164,9 @@ export function GridsSection() {
       <GridTable
         grids={visibleGrids}
         query={query}
+        searchActive={!!debouncedQuery}
+        sortDir={sortDir}
+        onSortToggle={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
         onEditClick={setEditTarget}
         onDeleteClick={setDeleteTarget}
         onStarClick={handleToggleStar}
