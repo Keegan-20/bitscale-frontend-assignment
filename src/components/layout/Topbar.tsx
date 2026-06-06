@@ -41,7 +41,7 @@ export function Topbar({ onOpenSidebar }: TopbarProps) {
               {Math.round(planUsage.used / 1000)}k
             </span>
           </span>
-          <span className="font-lato rounded-full bg-success-500 px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="font-lato rounded-full bg-success-500 px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap">
             {planUsage.planName}
           </span>
         </div>

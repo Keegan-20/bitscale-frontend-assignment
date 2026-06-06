@@ -14,18 +14,23 @@ interface RowActionsMenuProps {
 
 export function RowActionsMenu({ gridName, onEdit, onDelete }: RowActionsMenuProps) {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState({ top: 0, right: 0 });
+  const [pos, setPos] = useState<{ top?: number; bottom?: number; right: number }>({ top: 0, right: 0 });
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const MENU_HEIGHT = 96;
 
   const openMenu = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      setPos({
-        top: rect.bottom + 6,
-        right: window.innerWidth - rect.right,
-      });
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const right = window.innerWidth - rect.right;
+      if (spaceBelow < MENU_HEIGHT + 8) {
+        setPos({ bottom: window.innerHeight - rect.top + 6, right });
+      } else {
+        setPos({ top: rect.bottom + 6, right });
+      }
     }
     setOpen((v) => !v);
   };
@@ -75,11 +80,11 @@ export function RowActionsMenu({ gridName, onEdit, onDelete }: RowActionsMenuPro
             {open && (
               <motion.div
                 ref={menuRef}
-                initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                initial={{ opacity: 0, scale: 0.95, y: pos.bottom != null ? 4 : -4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                exit={{ opacity: 0, scale: 0.95, y: pos.bottom != null ? 4 : -4 }}
                 transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                style={{ top: pos.top, right: pos.right }}
+                style={{ top: pos.top, bottom: pos.bottom, right: pos.right }}
                 className="fixed z-[9999] min-w-[152px] overflow-hidden rounded-xl border border-ink-200 bg-surface py-1 shadow-pop"
               >
                 <button

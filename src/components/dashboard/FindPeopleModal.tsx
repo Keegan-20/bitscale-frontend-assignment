@@ -14,6 +14,7 @@ import EmptyIllustrationSrc from "../../../public/EmptyIllustration.png";
 import FileSearchSrc from "../../../public/file-search.png";
 import {
   X,
+  ArrowLeft,
   ChevronDown,
   Search,
   Eye,
@@ -264,6 +265,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
   const [loading, setLoading] = useState(false);
   const [previewed, setPreviewed] = useState(false);
   const [upgradeStep, setUpgradeStep] = useState<"idle" | "loading" | "success" | "requested">("idle");
+  const [mobileView, setMobileView] = useState<"filters" | "results">("filters");
 
   // Filter inputs.
   const [keyword, setKeyword] = useState("");
@@ -297,6 +299,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
       setSaveOpen(false);
       setSearchName("");
       setToast(null);
+      setMobileView("filters");
     }
   }, [open]);
 
@@ -380,6 +383,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
     window.setTimeout(() => {
       setPreviewed(true);
       setLoading(false);
+      setMobileView("results");
     }, 650);
   };
 
@@ -426,6 +430,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
     window.setTimeout(() => {
       setPreviewed(true);
       setLoading(false);
+      setMobileView("results");
     }, 650);
     showToast(`Applied “${s.name}”`);
   };
@@ -463,7 +468,7 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
         </button>
 
         {/* ---------------- Left: filters ---------------- */}
-        <div className="flex w-full shrink-0 flex-col border-b border-ink-200 lg:w-[380px] lg:border-b-0 lg:border-r">
+        <div className={`w-full flex-col border-b border-ink-200 lg:flex lg:h-full lg:w-[380px] lg:shrink-0 lg:border-b-0 lg:border-r ${mobileView === "filters" ? "flex h-full overflow-hidden" : "hidden"}`}>
           <div className="flex items-center justify-between px-6 pb-4 pt-6">
             <h2 className="text-xl font-bold text-ink-900">Find People</h2>
             <div className="relative" ref={savedRef}>
@@ -734,7 +739,17 @@ export function FindPeopleModal({ open, onClose }: FindPeopleModalProps) {
         </div>
 
         {/* ---------------- Right: results ---------------- */}
-        <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+        <div className={`min-w-0 flex-1 flex-col p-5 sm:p-6 lg:flex ${mobileView === "results" ? "flex" : "hidden"}`}>
+          {/* Mobile back button */}
+          <button
+            type="button"
+            onClick={() => setMobileView("filters")}
+            className="mb-3 flex w-fit items-center gap-1.5 text-sm font-medium text-ink-600 hover:text-ink-900 lg:hidden"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to filters
+          </button>
+
           {/* Top status area */}
           <div className="flex flex-col gap-1.5">
             {/* Badge row — right-aligned, with gap for close button */}
