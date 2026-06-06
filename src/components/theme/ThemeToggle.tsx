@@ -11,6 +11,30 @@ function applyTheme(dark: boolean) {
   document.documentElement.classList.toggle("dark", dark);
 }
 
+type ViewTransitionDoc = Document & {
+  startViewTransition?: (cb: () => void) => unknown;
+};
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Flip the `.dark` class. When the browser supports the View Transitions API
+ * (and motion is allowed), wrap the change so the whole page cross-fades as a
+ * single composited snapshot — rather than transitioning colour on every
+ * element, which forces a continuous repaint and flickers the scrollbar.
+ * Browsers without it (e.g. Firefox) simply swap instantly.
+ */
+function setTheme(dark: boolean) {
+  const doc = document as ViewTransitionDoc;
+  if (doc.startViewTransition && !prefersReducedMotion()) {
+    doc.startViewTransition(() => applyTheme(dark));
+  } else {
+    applyTheme(dark);
+  }
+}
+
 /**
  * Day / night switch. The correct theme is already applied before paint by the
  * inline script in the document head, so this only mirrors that state, persists
@@ -23,12 +47,6 @@ export function ThemeToggle() {
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
     setMounted(true);
-    // Enable colour cross-fades only after the first paint, so loading the page
-    // straight into night mode doesn't fade in from white.
-    const id = requestAnimationFrame(() =>
-      document.documentElement.classList.add("theme-transitions"),
-    );
-    return () => cancelAnimationFrame(id);
   }, []);
 
   // Keep in sync with the OS preference while the user hasn't chosen explicitly.
@@ -37,7 +55,7 @@ export function ThemeToggle() {
     const handler = (e: MediaQueryListEvent) => {
       if (localStorage.getItem(STORAGE_KEY)) return;
       setDark(e.matches);
-      applyTheme(e.matches);
+      setTheme(e.matches);
     };
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
@@ -46,7 +64,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = !dark;
     setDark(next);
-    applyTheme(next);
+    setTheme(next);
     try {
       localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
     } catch {
